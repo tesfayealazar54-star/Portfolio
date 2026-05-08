@@ -1,0 +1,111 @@
+
+-- PATIENT
+CREATE TABLE Patient (
+    p_id CHAR(9) PRIMARY KEY,
+    p_Fname VARCHAR(25) NOT NULL,
+    p_Mname VARCHAR(25) NOT NULL,
+    p_Lname VARCHAR(25) NOT NULL,
+    p_gender CHAR(1) NOT NULL,
+    p_age INT NOT NULL,
+    p_country VARCHAR(25) DEFAULT 'Ethiopia',
+    p_city VARCHAR(25) DEFAULT 'Addis Ababa',
+    p_subcity VARCHAR(25) NOT NULL,
+    p_woreda INT NOT NULL,
+    p_homeNo VARCHAR(10),
+    p_home_phone VARCHAR(17),
+    p_cell_phone1 VARCHAR(17),
+    p_cell_phone2 VARCHAR(17),
+    c_number INT NOT NULL
+);
+
+-- PHYSICIAN
+CREATE TABLE Physician (
+    ph_id CHAR(9) PRIMARY KEY,
+    ph_Fname VARCHAR(25) NOT NULL,
+    ph_Mname VARCHAR(25) NOT NULL,
+    ph_Lname VARCHAR(25) NOT NULL,
+    ph_gender CHAR(1) DEFAULT 'M',
+    ph_age INT NOT NULL,
+    ph_country VARCHAR(25) DEFAULT 'Ethiopia',
+    ph_city VARCHAR(25) DEFAULT 'Addis Ababa',
+    ph_subcity VARCHAR(25) NOT NULL,
+    ph_woreda INT NOT NULL,
+    ph_specialization VARCHAR(25) DEFAULT 'General',
+    ph_position VARCHAR(25) DEFAULT 'Doctor',
+    ph_salary CURRENCY NOT NULL,
+    ph_work_phone VARCHAR(17),
+    ph_phone1 VARCHAR(17),
+    ph_phone2 VARCHAR(17),
+    p_id CHAR(9) NOT NULL
+);
+
+-- WARD
+CREATE TABLE Ward (
+    w_name VARCHAR(25) PRIMARY KEY,
+    w_type VARCHAR(25) NOT NULL,
+    w_block VARCHAR(20) NOT NULL,
+    w_floor INT NOT NULL,
+    w_room_no VARCHAR(10) NOT NULL,
+    A_id CHAR(9) NOT NULL
+);
+
+-- CARD
+CREATE TABLE Card (
+    c_number INT PRIMARY KEY,
+    c_Fname VARCHAR(25) NOT NULL,
+    c_Mname VARCHAR(25) NOT NULL,
+    c_Lname VARCHAR(25) NOT NULL,
+    c_age INT NOT NULL,
+    c_signature VARCHAR(5) NOT NULL,
+    c_gender CHAR(1) NOT NULL,
+    c_country VARCHAR(25) DEFAULT 'Ethiopia',
+    c_city VARCHAR(25) DEFAULT 'Addis Ababa',
+    c_subcity VARCHAR(25) NOT NULL,
+    c_woreda INT NOT NULL,
+    pa_number CHAR(17) NOT NULL
+);
+
+-- PAYMENT
+CREATE TABLE Payment (
+    pa_number CHAR(17) PRIMARY KEY,
+    pa_Fname VARCHAR(25) NOT NULL,
+    pa_Mname VARCHAR(25) NOT NULL,
+    pa_Lname VARCHAR(25) NOT NULL,
+    pa_date DATETIME NOT NULL,
+    pa_amount CURRENCY NOT NULL,
+    pa_signature VARCHAR(40) NOT NULL,
+    R_number CHAR(17) NOT NULL
+);
+
+-- RECEIPT
+CREATE TABLE Receipt (
+    R_number CHAR(17) PRIMARY KEY,
+    R_name VARCHAR(25) NOT NULL,
+    R_description TEXT NOT NULL,
+    R_date DATETIME NOT NULL,
+    R_amount CURRENCY NOT NULL,
+    lab_name VARCHAR(25) NOT NULL
+);
+
+-- PRESCRIPTION
+CREATE TABLE Prescription (
+    pr_number CHAR(17) PRIMARY KEY,
+    pr_name VARCHAR(25) NOT NULL,
+    pr_date DATETIME NOT NULL,
+    pr_medicine1 VARCHAR(50) NOT NULL,
+    pr_medicine2 VARCHAR(50) NOT NULL,
+    pr_dose VARCHAR(20) NOT NULL,
+    pr_finding VARCHAR(10),
+    ph_id CHAR(9) NOT NULL
+);
+
+-- LABORATORY
+CREATE TABLE Laboratory (
+    lab_name VARCHAR(25) PRIMARY KEY,
+    lab_type VARCHAR(25) NOT NULL,
+    lab_block VARCHAR(20) NOT NULL,
+    lab_floor INT NOT NULL,
+    lab_room_no VARCHAR(10) NOT NULL,
+    lab_phone_no VARCHAR(17),
+    w_name VARCHAR(25) NOT NULL
+);
